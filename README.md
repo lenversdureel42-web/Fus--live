@@ -2,7 +2,24 @@
 
 Jeu interactif pour TikTok LIVE. Les spectateurs tapotent l'écran pour remplir le réservoir d'une fusée, et écrivent dans le chat le **mot du capitaine** annoncé par Nova pour ajouter du carburant. S'ils arrêtent, la fusée redescend, l'alarme sonne, et elle finit par s'écraser. Le capitaine Nova commente tout à voix haute.
 
-Version : **Fusée Live — version 5**. Deux fichiers seulement : `index.html` (le jeu complet) et `README.md`.
+Version : **Fusée Live — version 7**. Deux fichiers seulement : `index.html` (le jeu complet) et `README.md`.
+
+## Nouveautés de la version 7
+
+Objectif : que l'arrivant soit pris tout de suite, que chaque tapotage se voie, et qu'il y ait quelque chose à gagner à l'écran (titres et badges du vol, **aucun vrai cadeau promis**).
+
+- **Arrivant happé dès l'arrivée** : bandeau doré immédiat « BIENVENUE pseudo — TAPOTE pour décoller avec nous ! », objectif personnel affiché (« pseudo : 10 tapotages = badge Recrue ») et Nova dit son pseudo à voix haute. Les arrivées en rafale sont regroupées en un seul bandeau. En démo, des arrivants simulés déclenchent la même bienvenue.
+- **Chaque tapotage se voit** : étincelles dorées qui montent et convergent vers la fusée, pseudo du tapoteur qui flotte avec son compteur (+N, rafales regroupées par pseudo, plafonné pour la tablette), compteur de tapotages qui pulse, classement **Top tapoteurs** mis à jour en direct avec le dernier actif en surbrillance dorée.
+- **Badges et titres débloqués en direct** (bandeau doré plein + Nova par pseudo + confettis) : **✦ Recrue** (10 tapotages), **▲ Pilote** (50), **★ As du ciel** (150), **♛ Légende du vol** (400), **✧ Héros du mot** (premier à écrire le mot du capitaine), **✚ Sauveur** (15 tapotages pendant l'alarme carburant). Le bandeau annonce aussi le prochain badge à viser. Les titres s'affichent à côté des pseudos (Top tapoteurs, Héros du chat, Équipage) et au récap (podium avec titres, héros avec titre). Badges remis à zéro à chaque nouveau vol : tout le monde peut les regagner.
+- **Coffres d'altitude** : chaque palier franchi = « COFFRE DÉBLOQUÉ ! » avec un **titre d'équipage** collectif (Recrues du ciel, Patrouille des nuages, Astronautes du live, Équipage lunaire…). Le panneau du bas affiche le **prochain coffre** à ouvrir.
+- **Nova personnelle** : phrases par pseudo sur l'arrivée, le badge débloqué, le sauvetage, le premier mot, le coffre et le dépassement en tête du classement (nouveau N°1), en file voix sans couper la phrase en cours et avec anti-spam.
+- **Rendu premium anti-cheap** : bandeau deux lignes doré en dégradé, panneaux verre dépoli avec halos, bordures lumineuses, fusée FL-07 avec halo lumineux et liseré doré, fond étoilé plus profond, accueil avec les badges à gagner affichés, CTA qui pulse. Cadrage v5 conservé (barre Pause/Réglages libellée sous safe-area, jeu jusqu'à ~78 % de la hauteur, bas libre pour les commentaires).
+- Conservés à l'identique : bloc de sécurité (même empreinte que la v6, **919/919 attaques bloquées, 63/63 normaux acceptés**), mots du capitaine (248), vote 1/2, cadeaux, Euler direct depuis l'appareil, pseudos décorés (MEHDI / user345675).
+
+## Nouveautés de la version 6
+
+- **Pseudos décoratifs Unicode reconnus** (défaut vu en vrai live : surnom « 🅼🅴🅷🅳🅸 » + drapeau pirate, pseudo `user345675`, affiché « Astronaute 1 » malgré 27 tapotages). Les lettres encadrées/cerclées pleines, indicateurs régionaux, lettres mathématiques, pleine largeur, petites capitales et chiffres cerclés sont normalisés en lettres lisibles **avant** le filtre de sécurité et l'affichage : le joueur s'affiche « MEHDI ». Si le surnom reste illisible (emoji seul, alphabet non vérifiable) sans être bloqué, le jeu retombe sur le pseudo unique (ex. `user345675`). Un surnom ou pseudo bloqué par le filtre reste refusé sans repli, sans photo.
+- Sécurité renforcée et retestée : **919/919 attaques bloquées** (dont les variantes décorées Unicode), **63/63 pseudos normaux acceptés** (dont 13 décorés affichés lisibles).
 
 ## Nouveautés de la version 5
 
@@ -26,7 +43,7 @@ Tout le reste est conservé : tapotages avec réserve anti-retard, vote 1/2 sur 
 1. Sur GitHub, ouvre le dépôt existant du jeu (ou crée-en un, par exemple `fusee-live`, en **Public**).
 2. **Add file → Upload files** : dépose `index.html` et `README.md` à la racine en remplaçant les anciens, puis **Commit changes**.
 3. **Settings → Pages** : Source « Deploy from a branch », Branch **main**, dossier **/ (root)**, puis **Save**.
-4. Attends une ou deux minutes, puis recharge la page du jeu. Vérifie dans **Réglages** le repère **« Fusée Live — version 5 »** (badge « v5 » aussi visible en haut de l'écran de jeu). Si l'ancienne version s'affiche encore, recharge en vidant le cache (fermer puis rouvrir l'onglet suffit le plus souvent).
+4. Attends une ou deux minutes, puis recharge la page du jeu. Vérifie dans **Réglages** le repère **« Fusée Live — version 7 »** (badge « v7 » aussi visible en haut de l'écran de jeu). Si l'ancienne version s'affiche encore, recharge en vidant le cache (fermer puis rouvrir l'onglet suffit le plus souvent).
 
 ## 2. Connecter Euler Stream
 
@@ -52,11 +69,13 @@ Tout le reste est conservé : tapotages avec réserve anti-retard, vote 1/2 sur 
 
 Titre conseillé (28 caractères max) : **Tapote, la fusée va tomber !**
 
-Commentaire épinglé conseillé : **Tapote l'écran ET écris le mot du capitaine pour remplir le carburant !**
+Commentaire épinglé conseillé : **Tapote l'écran ET écris le mot du capitaine ! 10 taps = badge Recrue, 50 = Pilote !**
 
 ## 4. Comment ça marche
 
-- **Tapotages** : chacun ajoute du carburant. Un gros paquet arrivé en retard est versé en douceur.
+- **Tapotages** : chacun ajoute du carburant et se voit à l'écran (étincelles dorées + pseudo flottant). Un gros paquet arrivé en retard est versé en douceur.
+- **Badges** : 10 tapotages = Recrue, 50 = Pilote, 150 = As du ciel, 400 = Légende du vol ; premier mot du capitaine = Héros du mot ; 15 tapotages en alarme carburant = Sauveur. Titres affichés dans les classements et au podium, remis à zéro à chaque vol. Ce sont des titres de jeu, pas de vrais cadeaux.
+- **Coffres** : chaque palier d'altitude débloque un coffre et un titre d'équipage collectif annoncé par Nova.
 - **Mots du capitaine** : le mot annoncé reste actif 30 s. Chaque spectateur compte une fois par mot. Le premier gagne le bonus, l'objectif collectif déclenche un turbo de 5 s. Les points Héros du chat : 1 point par mot trouvé, +2 pour un premier.
 - **Réserve** : par défaut, sans aucun tapotage, alarme après 50 s, réservoir vide après 67 s, crash après 76 s.
 - **Obstacles** : environ un par minute. Le chat écrit 1 ou 2 (ou gauche, droite, un, deux). Une voix par personne, la dernière compte. La trajectoire est piégée environ une fois sur trois, jamais deux fois de suite : −30 % de carburant. Un mot actif et un vote peuvent coexister.
@@ -98,6 +117,6 @@ Commentaire épinglé conseillé : **Tapote l'écran ET écris le mot du capitai
 - Certaines tablettes n'envoient pas le son du jeu dans le partage d'écran TikTok : vérifie-le avec un second téléphone.
 - Les événements disponibles et les limites de connexion dépendent de ton offre Euler.
 
-**Version 5** : cadrage iPhone/tablette corrigé (barre Pause/Réglages visible et tappable, ancrage safe-area). **Version 4** : visuel premium et mots du capitaine implémentés à partir de la version 2 auditée (le zip « v3 » intermédiaire n'a pas été repris : il n'implémentait ni le visuel ni les mots, et cassait un paramètre Euler ; seule son idée de pause auto a été conservée, déjà présente en v2). **Testé** dans Chrome sur ordinateur, en 440×956, 800×1280 et 393×852 avec safe-area iPhone : boutons Pause/Réglages mesurés visibles et tappables (48 px, opacité 1, non couverts, clics réels), jeu ancré sous la barre, bas à 78 %, boucle complète accueil → vol → alarme → crash → récap → relance, mots (reconnaissance casse/accents/phrase/faute, un comptage par spectateur, premier bonus unique, objectif turbo, pseudo bloqué jamais premier ni classé, mot d'urgence en alarme, démo qui répond), tapotages, votes, cadeaux, sécurité (631/631 attaques bloquées, 50/50 normaux acceptés), charge, affichage sans recouvrement ni texte coupé, connexion Euler simulée, 0 erreur JavaScript.
+**Version 7** : arrivant happé (bandeau doré + objectif + Nova par pseudo), tapotages visibles (étincelles, pseudos flottants, classement en direct surligné), badges/titres (Recrue 10, Pilote 50, As du ciel 150, Légende du vol 400, Héros du mot, Sauveur), coffres d'altitude avec titres d'équipage, rendu premium, badge v7. **Version 6** : pseudos décoratifs Unicode normalisés avant filtre et affichage, repli sur le pseudo unique si surnom illisible non bloqué, sécurité 919/919. **Version 5** : cadrage iPhone/tablette corrigé (barre Pause/Réglages visible et tappable, ancrage safe-area). **Version 4** : visuel premium et mots du capitaine implémentés à partir de la version 2 auditée (le zip « v3 » intermédiaire n'a pas été repris : il n'implémentait ni le visuel ni les mots, et cassait un paramètre Euler ; seule son idée de pause auto a été conservée, déjà présente en v2). **Testé** dans Chrome réel (headless, puppeteer) en 440×956 et 800×1280, 48/48 vérifications : accueil/badges, arrivée simulée et Euler MemberMessage simulé (bandeau + objectif + voix Nova en file), tapotages (pseudo flottant +N, étincelles, surbrillance, plafond 12 pseudos flottants), badges aux seuils 10/50/150/400, Sauveur en alarme, Héros du mot (248 mots, premier + 2e spectateur), coffre de palier, arrivées multiples regroupées, démo qui accueille, vote 1/2, cadeaux rose/turbo, pseudo décoré MEHDI, boutons Pause/Réglages tappés pour de vrai (48 px, pause auto Réglages), affichage sans recouvrement ni texte coupé (accueil/vol/récap, deux formats), cadrage bas à 78 %, sécurité (919/919 attaques bloquées, 63/63 normaux acceptés, bloc sécurité identique à la v6 par empreinte), 0 erreur JavaScript. Captures du vrai rendu dans `captures/v7-01…v7-07`.
 
 **Pas testé en vrai live** : Euler avec une vraie clé, les vrais cadeaux, les vraies photos de profil, la fluidité et la voix sur Redmi Pad 2 et iPhone. Avant d'annoncer les effets, fais un live d'essai avec **une rose, puis un cadeau plus gros**, et vérifie qu'un mot écrit dans le vrai chat TikTok est bien compté.
