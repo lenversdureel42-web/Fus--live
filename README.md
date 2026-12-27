@@ -2,7 +2,12 @@
 
 Jeu interactif pour TikTok LIVE. Les spectateurs tapotent l'écran pour remplir le réservoir d'une fusée, et écrivent dans le chat le **mot du capitaine** annoncé par Nova pour ajouter du carburant. S'ils arrêtent, la fusée redescend, l'alarme sonne, et elle finit par s'écraser. Le capitaine Nova commente tout à voix haute.
 
-Version : **Fusée Live — version 4**. Deux fichiers seulement : `index.html` (le jeu complet) et `README.md`.
+Version : **Fusée Live — version 5**. Deux fichiers seulement : `index.html` (le jeu complet) et `README.md`.
+
+## Nouveautés de la version 5
+
+- **Cadrage iPhone corrigé** (défaut vu sur capture réelle : boutons quasi invisibles collés à la barre d'état, jeu flottant) : barre du haut ancrée sous la safe-area de l'appareil, boutons **Pause** et **Réglages** avec texte, toujours pleinement visibles (fini l'estompage à 38 %), 48 px de haut, au premier plan et tappables en permanence. Pastille de connexion et badge « v5 » visibles en haut. Le jeu est ancré juste sous cette barre et se termine à 78 % de la hauteur, le bas restant libre pour les commentaires TikTok. Recadrage automatique si la fenêtre visible change (barre Safari, rotation).
+- Sécurité et toutes les fonctions de la version 4 conservées à l'identique (bloc sécurité inchangé, vérifié par empreinte).
 
 ## Nouveautés de la version 4
 
@@ -21,7 +26,7 @@ Tout le reste est conservé : tapotages avec réserve anti-retard, vote 1/2 sur 
 1. Sur GitHub, ouvre le dépôt existant du jeu (ou crée-en un, par exemple `fusee-live`, en **Public**).
 2. **Add file → Upload files** : dépose `index.html` et `README.md` à la racine en remplaçant les anciens, puis **Commit changes**.
 3. **Settings → Pages** : Source « Deploy from a branch », Branch **main**, dossier **/ (root)**, puis **Save**.
-4. Attends une ou deux minutes, puis recharge la page du jeu. Vérifie dans **Réglages** le repère **« Fusée Live — version 4 »**. Si l'ancienne version s'affiche encore, recharge en vidant le cache (fermer puis rouvrir l'onglet suffit le plus souvent).
+4. Attends une ou deux minutes, puis recharge la page du jeu. Vérifie dans **Réglages** le repère **« Fusée Live — version 5 »** (badge « v5 » aussi visible en haut de l'écran de jeu). Si l'ancienne version s'affiche encore, recharge en vidant le cache (fermer puis rouvrir l'onglet suffit le plus souvent).
 
 ## 2. Connecter Euler Stream
 
@@ -93,6 +98,6 @@ Commentaire épinglé conseillé : **Tapote l'écran ET écris le mot du capitai
 - Certaines tablettes n'envoient pas le son du jeu dans le partage d'écran TikTok : vérifie-le avec un second téléphone.
 - Les événements disponibles et les limites de connexion dépendent de ton offre Euler.
 
-**Version 4** : visuel premium et mots du capitaine implémentés à partir de la version 2 auditée (le zip « v3 » intermédiaire n'a pas été repris : il n'implémentait ni le visuel ni les mots, et cassait un paramètre Euler ; seule son idée de pause auto a été conservée, déjà présente en v2). **Testé** dans Chrome sur ordinateur, en 440×956 et 800×1280 : boucle complète accueil → vol → alarme → crash → récap → relance, mots (reconnaissance casse/accents/phrase/faute, un comptage par spectateur, premier bonus unique, objectif turbo, pseudo bloqué jamais premier ni classé, mot d'urgence en alarme, démo qui répond), tapotages, votes, cadeaux, sécurité (631/631 attaques bloquées, 50/50 normaux acceptés), charge, affichage sans recouvrement ni texte coupé, connexion Euler simulée, 0 erreur JavaScript.
+**Version 5** : cadrage iPhone/tablette corrigé (barre Pause/Réglages visible et tappable, ancrage safe-area). **Version 4** : visuel premium et mots du capitaine implémentés à partir de la version 2 auditée (le zip « v3 » intermédiaire n'a pas été repris : il n'implémentait ni le visuel ni les mots, et cassait un paramètre Euler ; seule son idée de pause auto a été conservée, déjà présente en v2). **Testé** dans Chrome sur ordinateur, en 440×956, 800×1280 et 393×852 avec safe-area iPhone : boutons Pause/Réglages mesurés visibles et tappables (48 px, opacité 1, non couverts, clics réels), jeu ancré sous la barre, bas à 78 %, boucle complète accueil → vol → alarme → crash → récap → relance, mots (reconnaissance casse/accents/phrase/faute, un comptage par spectateur, premier bonus unique, objectif turbo, pseudo bloqué jamais premier ni classé, mot d'urgence en alarme, démo qui répond), tapotages, votes, cadeaux, sécurité (631/631 attaques bloquées, 50/50 normaux acceptés), charge, affichage sans recouvrement ni texte coupé, connexion Euler simulée, 0 erreur JavaScript.
 
 **Pas testé en vrai live** : Euler avec une vraie clé, les vrais cadeaux, les vraies photos de profil, la fluidité et la voix sur Redmi Pad 2 et iPhone. Avant d'annoncer les effets, fais un live d'essai avec **une rose, puis un cadeau plus gros**, et vérifie qu'un mot écrit dans le vrai chat TikTok est bien compté.
