@@ -214,11 +214,20 @@ h3{letter-spacing:.05em}
 #crew{overflow:hidden}
 #crew .gz{margin-bottom:calc(var(--u)*5)}#crew .gz i{background:linear-gradient(90deg,#1597c4,#7feeff)}
 #crewF{font-size:calc(var(--u)*9.8);line-height:calc(var(--u)*12);color:#ffe9a8;font-weight:700;margin-top:calc(var(--u)*5)}
+#left{width:calc(var(--u)*122);display:flex;flex-direction:column;gap:calc(var(--u)*6);min-height:0}
+#left #board{width:auto;padding:calc(var(--u)*6) calc(var(--u)*7)}#board ol{gap:calc(var(--u)*3)}#board li{height:calc(var(--u)*25)}
+#lastTitle,#teamGoal{border-radius:calc(var(--u)*9);padding:calc(var(--u)*6) calc(var(--u)*7);font-size:calc(var(--u)*10.5);line-height:calc(var(--u)*13);font-weight:800;white-space:nowrap;overflow:hidden}
+#lastTitle{color:#3a2a05;background:linear-gradient(180deg,#ffe9a8,#e8c766);border:1px solid #fff0bd;box-shadow:0 8px 20px rgba(232,199,102,.28)}
+#lastTitle small,#teamGoal small{display:block;font-size:calc(var(--u)*8.5);line-height:calc(var(--u)*10);letter-spacing:.08em;opacity:.78}
+#teamGoal{color:#dff7ff;background:linear-gradient(160deg,rgba(8,55,82,.92),rgba(4,16,38,.92));border:1px solid rgba(47,212,242,.55)}
+#teamGoal.warn{color:#fff;background:linear-gradient(160deg,rgba(112,18,28,.95),rgba(54,5,14,.95));border-color:#ff8b96;animation:teamWarn .7s steps(2) infinite}
+#teamGoal .gz{margin-top:calc(var(--u)*4)}#teamGoal .gz i{background:linear-gradient(90deg,#1597c4,#7feeff)}#teamGoal.warn .gz i{background:linear-gradient(90deg,#a11220,#ff8b96)}
+@keyframes teamWarn{50%{filter:brightness(1.35)}}#lastTitle.pop{animation:pop .38s ease-out}
 #act{position:relative;height:calc(var(--u)*66);margin:calc(var(--u)*6) 0 calc(var(--u)*7)}
 #cons{height:100%;display:flex;flex-direction:column;justify-content:space-between}
 #cta{margin:0;height:calc(var(--u)*38);font-size:calc(var(--u)*18);border-radius:calc(var(--u)*10)}
 #cta em{font-style:normal;color:#ffe08a;margin:0 calc(var(--u)*5);letter-spacing:.04em}
-#cta.rep{background:linear-gradient(100deg,#6a3204,#c9670f 45%,#6a3204);border-color:#ffb27a}#cta.bou{background:linear-gradient(100deg,#06405a,#0f8fb5 45%,#06405a);border-color:#7feeff}#cta.abo{background:linear-gradient(100deg,#5a430a,#a87f1e 45%,#5a430a);border-color:#ffe9a8}
+#cta.team{background:linear-gradient(100deg,#6a0d18,#b01a2c 45%,#6a0d18);border-color:#ff8b96;font-size:calc(var(--u)*16)}#cta.rep{background:linear-gradient(100deg,#6a3204,#c9670f 45%,#6a3204);border-color:#ffb27a}#cta.bou{background:linear-gradient(100deg,#06405a,#0f8fb5 45%,#06405a);border-color:#7feeff}#cta.abo{background:linear-gradient(100deg,#5a430a,#a87f1e 45%,#5a430a);border-color:#ffe9a8}
 #gauges{display:flex;gap:calc(var(--u)*12);height:calc(var(--u)*22);align-items:center;padding:0 calc(var(--u)*8);border-radius:calc(var(--u)*7);background:rgba(4,9,24,.72)}
 .gg{flex:1;min-width:0;display:flex;align-items:center;gap:calc(var(--u)*6);font-size:calc(var(--u)*10.5);font-weight:800;white-space:nowrap}
 .gg .gz{flex:1}.gg b{font-variant-numeric:tabular-nums}
@@ -255,7 +264,7 @@ h3{letter-spacing:.05em}
 #evo{position:fixed;inset:0;z-index:35;pointer-events:none;display:none;place-items:center;overflow:hidden;background:rgba(255,246,214,0)}
 #evo.on{display:grid;animation:evoBg 2.6s ease-out forwards}
 #evo i{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;margin:-85vmax;background:repeating-conic-gradient(rgba(255,226,140,.5) 0 5deg,rgba(255,226,140,0) 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 5%,transparent 55%);mask-image:radial-gradient(circle,#000 5%,transparent 55%);animation:evoRay 2.6s ease-out forwards}
-#evo div{position:absolute;top:52%;left:0;right:0;text-align:center;animation:evoTxt 2.6s ease-out forwards}
+#evo div{position:absolute;top:43%;left:0;right:0;text-align:center;animation:evoTxt 2.6s ease-out forwards}
 #evo b{display:block;font-size:calc(var(--u)*50);line-height:1.1;font-weight:900;color:#fff6d2;text-shadow:0 0 26px #e8a21c,0 3px 0 #7a5210}
 #evo span{font-size:calc(var(--u)*23);font-weight:900;color:#fff;text-shadow:0 0 14px #000,0 2px 4px #000}
 @keyframes evoBg{0%{background:rgba(255,250,230,.95)}22%{background:rgba(255,226,140,.3)}100%{background:rgba(255,226,140,0)}}
@@ -281,11 +290,11 @@ h3{letter-spacing:.05em}
       <div id="formRow"><b id="formN"></b><span id="formC"></span></div>
       <div id="bannerSlot"><div id="banner"></div></div>
       <div id="play">
-        <aside id="board" class="card"><h3>TOP TAPOTEURS</h3><ol></ol></aside>
+        <div id="left"><aside id="board" class="card"><h3>TOP TAPOTEURS</h3><ol></ol></aside><div id="lastTitle"><small>DERNIER TITRE</small><span>À toi de décrocher le premier !</span></div><div id="teamGoal"><small>OBJECTIF ÉQUIPE</small><span>1/1 tapoteur</span><div class="gz"><i></i></div></div></div>
         <div id="mid"><div id="grace"></div><div id="floats"></div></div>
         <div id="right">
           <aside id="myst" class="card"><h3>PROCHAINE ÉVOLUTION</h3><div id="mRow"><canvas id="mCan"></canvas><div><span>dans</span><b id="mDist"></b></div></div><div class="gz"><i id="mBar"></i></div><p id="mDec"></p></aside>
-          <aside id="crew" class="card"><h3 id="crewT">ÉQUIPAGE</h3><div class="gz"><i id="cBar"></i></div><ol></ol><p id="crewF">Abonné = pseudo sur la coque + titre Fidèle</p></aside>
+          <aside id="crew" class="card"><h3 id="crewT">ÉQUIPAGE</h3><div class="gz"><i id="cBar"></i></div><ol></ol><p id="crewF">Pseudo sur la coque + Fidèle</p></aside>
         </div>
       </div>
       <div id="act">
@@ -310,7 +319,7 @@ h3{letter-spacing:.05em}
       <div id="podium"></div>
       <div id="rcRest"></div>
       <div id="rcSubs"></div>
-      <div id="rcBack"><canvas id="rcCan"></canvas><div><b>Reviens demain pour la prochaine évolution</b><span id="rcDist"></span></div></div>
+      <div id="rcBack"><canvas id="rcCan"></canvas><div><b>Reviens demain, on repart de la fusée cassée</b><span id="rcDist"></span></div></div>
       <div id="rcNext"></div>
       <button id="bAgain">↻ Relancer maintenant</button>
     </section>
@@ -586,9 +595,11 @@ const BANK = {
   bouclier_seul: [['Bouclier activé !', 'Bouclier levé !'], ['Le prochain piège sera bloqué.', 'On est protégés.']],
   bloque: [['Bloqué !', 'Le bouclier a tenu !', 'Même pas mal !'], ['Rechargez-le : écrivez bouclier.', 'Merci à tous ceux qui l’ont chargé.', 'Il faudra le recharger.']],
   objectif: [['Objectif d’abonnés atteint !', 'L’équipage est au complet !'], ['Merci à tous, c’est magnifique.', 'Et il reste de la place à bord.']],
-  appel_abo: [['Abonne-toi pour voir la prochaine forme demain !', 'Tu veux connaître la suite ? Abonne-toi !', 'Abonne-toi, ton pseudo sera gravé sur la coque !', 'Rejoins l’équipage, abonne-toi !'], ['La fusée garde sa forme d’un live à l’autre.', 'Et tu gagnes le titre Fidèle.', 'On continue l’odyssée ensemble.', 'Le mystère continue au prochain live.']],
+  appel_abo: [['Abonne-toi pour voir la prochaine forme demain !', 'Tu veux connaître la suite ? Abonne-toi !', 'Abonne-toi, ton pseudo sera gravé sur la coque !', 'Rejoins l’équipage, abonne-toi !'], ['À chaque partie, on repart de la fusée cassée.', 'Et tu gagnes le titre Fidèle.', 'On continue l’odyssée ensemble.', 'Le mystère continue au prochain live.']],
+  appel_equipe: [['{n}, on a besoin de vous !', '{n}, à vous de tapoter !', '{n}, la fusée vous appelle !', '{n}, rejoignez les tapoteurs !'], ['Il faut {x} tapoteurs ensemble pour remonter.', 'Tapote maintenant, le bonus d’équipe va s’activer.', 'Un seul tapoteur ne suffit plus, on compte sur vous.', 'Plus on tapote ensemble, plus le carburant rapporte.']],
+  descente: [['Attention, ça redescend !', 'La fusée perd de l’altitude !', 'On descend, il faut réagir !', 'Alerte, la montée ralentit !'], ['Il faut {x} tapoteurs ensemble, maintenant.', 'Tout le monde tapote, sinon on continue de descendre.', 'Le bonus d’équipe peut nous sauver.', 'À plusieurs, le carburant remonte beaucoup plus vite.']],
   aide_cadeau: [['Une rose remet du carburant !', 'Un petit cadeau répare et remplit !'], ['Et vos tapotages suffisent aussi.', 'Mais tapotez, ça marche aussi.']],
-  rappel_evo: [['Regardez la silhouette mystère :', 'La prochaine forme se cache :', 'La fusée évolue sans fin :', 'Chaque mètre compte :'], ['tapotez pour la découvrir !', 'à vos doigts pour la dévoiler !', 'même après un crash, elle garde sa forme !', 'on se rapproche de l’évolution !']],
+  rappel_evo: [['Regardez la silhouette mystère :', 'La prochaine forme se cache :', 'La fusée évolue sans fin :', 'Chaque mètre compte :'], ['tapotez pour la découvrir !', 'à vos doigts pour la dévoiler !', 'après un crash, on repart de la fusée cassée !', 'on se rapproche de l’évolution !']],
   rappel_rep: [['La coque est abîmée :', 'Ça grince là-dedans :', 'Il nous faut des mécaniciens :'], ['écrivez répare dans le chat !', 'un seul mot, répare, et on la ressoude !', 'écrivez répare, chaque voix compte !']],
   rappel_bou: [['Le bouclier se charge :', 'Protégez la fusée :', 'Contre les pièges et les sabotages :'], ['écrivez bouclier dans le chat !', 'un mot suffit, bouclier !', 'écrivez bouclier, tous ensemble !']],
   rappel_cadeau: [['Une rose, c’est du carburant et une réparation,', 'Un petit cadeau remplit le réservoir,', 'Avec un petit cadeau, la coque se ressoude,'], ['un plus gros déclenche le turbo !', 'les plus gros rapprochent l’évolution !', 'mais tapoter suffit toujours pour voler !', 'et certains cadeaux sabotent la fusée !']],
@@ -780,7 +791,7 @@ function fmtAlt(a) { // a en mètres, sans plafond
 const altStr = a => fmtAlt(a).join(' ');
 
 /* ===================== ODYSSÉE : FORMES ET DÉCORS =====================
-   Chaque mètre grimpé compte, même après un crash, même le lendemain. L'altitude du vol repart de zéro, pas l'odyssée.
+   Chaque partie repart de la Forme 1 cassée : évolution, décors et altitude à zéro. Seul le record est conservé.
    Un palier se mesure en unités (1 unité ≈ 1 s de bonne montée) ; il s'allonge à chaque forme et avec le nombre de tapoteurs. */
 const EVO_SPEED = { lente: 1, normale: .5, rapide: .03 };
 const Evo = { f: 1, u: 0, str: .8, len: 160, d: 0, up: 0, upDone: false, giftU: 0, noSave: false,
@@ -793,8 +804,8 @@ const Evo = { f: 1, u: 0, str: .8, len: 160, d: 0, up: 0, upDone: false, giftU: 
   left() { return Math.max(0, this.len - this.u) * this.mps(this.f); },
   decLeft() { let need = this.decAt(this.d) - (this.f - 1), f = this.f, k = this.frac(), m = 0; while (need > 0) { const a = Math.min(1, need) - k; if (a > 0) m += a * (f === this.f ? this.len : this.base(f) * this.str * EVO_SPEED[S.evo]) * this.mps(f); need -= 1; k = 0; f++; } return m; },
   reset() { Object.assign(this, { f: 1, u: 0, str: .8, d: 0, up: 0, upDone: false, giftU: 0 }); this.len = this.base(1) * .8 * EVO_SPEED[S.evo]; },
-  load() { this.reset(); this.noSave = false; const s = !Demo.on && store.get('evo', null); if (s && s.f >= 1) { this.f = s.f | 0; this.d = s.d | 0; this.str = s.str || .8; this.up = s.up | 0; this.upDone = !!s.upDone; this.giftU = s.giftU || 0; this.len = this.base(this.f) * this.str * EVO_SPEED[S.evo]; this.u = clamp(s.k || 0, 0, .999) * this.len; } },
-  save() { if (!Demo.on && !this.noSave) store.set('evo', { f: this.f, k: this.frac(), str: this.str, d: this.d, up: this.up, upDone: this.upDone, giftU: this.giftU }); },
+  load() { this.reset(); this.noSave = false; store.del('evo'); }, // ancienne progression effacée : chaque partie repart cassée
+  save() { store.del('evo'); }, // l'évolution n'est plus persistée entre parties
   gift(k) { const g = Math.min(k * this.len, .15 * this.len - this.giftU); if (g > 0) { this.giftU += g; this.u += g; } }, // cadeau : 15 % d'un palier au maximum
   add(x) { this.u += x; if (this.u >= this.len) this.evolve(); if (this.f - 1 + this.frac() >= this.decAt(this.d)) this.decor(); },
   evolve() {
@@ -845,7 +856,7 @@ const spIcons = u => Object.keys(SPECIAL).filter(k => u.sp[k]).map(k => SPECIAL[
 function badgeLine(u) { if (!u) return ''; const i = spIcons(u); if (u.tier) { const t = tier(u.tier - 1); return t[2] + ' ' + t[1] + (i ? ' ' + i : ''); } const k = Object.keys(SPECIAL).find(k => u.sp[k]); return k ? SPECIAL[k][1] + ' ' + SPECIAL[k][0] : ''; }
 const nextTitle = u => { const t = tier(u.tier); return 'Plus que ' + nf(t[0] - u.tot) + ' tapotages pour ' + t[1]; };
 const Titles = { q: [], t: 0, said: 0,
-  add(u, name, icon, sub, pl) { this.q.push({ u, name, icon, sub, pl }); if (this.q.length > 200) this.q.shift(); UI.dirtyLists(); },
+  add(u, name, icon, sub, pl) { this.q.push({ u, name, icon, sub, pl }); if (this.q.length > 200) this.q.shift(); UI.title(u, name, icon); UI.dirtyLists(); },
   step(dt) { this.t -= dt; if (!this.q.length || this.t > 0) return; const gr = new Map(); for (const x of this.q.splice(0)) { if (!gr.has(x.name)) gr.set(x.name, []); const g = gr.get(x.name); if (!g.some(y => y.u === x.u)) g.push(x); }
     this.t = gr.size > 1 ? 9 : 7; const L = [...gr.values()].reverse(); Draw.confetti(24); Sfx.win();
     L.slice(0, 3).forEach((g, i) => { const x = g[0], one = g.length === 1;
@@ -940,8 +951,16 @@ const ROUTES = [
   { t: 'DESTINATION', o: ['PLUIE D’ÉTOILES', 'ATELIER'], q: 'Où va-t-on ? 1 pour la pluie d’étoiles, 2 pour l’atelier.', r: ['Pluie d’étoiles : évolution accélérée !', 'Atelier : coque réparée !'], f: [() => { Evo.u += Evo.len * .02; Draw.confetti(40); }, () => { G.hull = 100; Draw.weld(); }] },
   { t: 'COURANT SPATIAL', o: ['LE SURFER', 'BOUCLIER +'], q: 'Un courant spatial ! 1 pour le surfer, 2 pour charger le bouclier.', r: ['On surfe : +40 % de vitesse !', 'Bouclier chargé de moitié !'], f: [() => { G.boost = 18; }, () => { if (!G.guard) { G.sh += Math.ceil(shGoal() / 2); if (G.sh >= shGoal()) raiseShield(null); } }] }];
 const G = { phase: 'home', t: 0, fuel: 100, pend: 0, alt: 0, vp: 0, rate: 0, low: false, zero: 0, turbo: 0, shield: 0, boost: 0, best: 0, tapsG: 0, ob: null, obsT: 40, evI: 0, lastTrap: false, phT: 0, paused: false, recHit: false, rec0: 0, chest: 0,
-  hull: 100, rep: 0, guard: false, sh: 0, slow: 0, shake: 0, x: 0, xT: 0, remT: 12, remI: 0, sabLog: [], giftLog: [], bank: [], frozen: false, alarmT: 0, active: 0, actAvg: 4, abT: -1e9, nearSaid: false, lowGift: -1e9, topId: '', topScore: 0, topT: -99, evo0: 1, stats: { rescue: 0, crash: 0, trap: 0, sab: 0, rep: 0, guard: 0 } };
-function drainNow() { return S.drain * (G.active > 0 && G.active < 5 ? .5 + G.active * .1 : 1 + clamp(Math.log2(Math.max(1, G.active / 4)) * .18, 0, .8)); } // petit groupe : vidage allégé ; grande foule : un peu plus rapide
+  hull: 100, rep: 0, guard: false, sh: 0, slow: 0, shake: 0, x: 0, xT: 0, remT: 12, remI: 0, sabLog: [], giftLog: [], bank: [], frozen: false, alarmT: 0, active: 0, actAvg: 4, audience: 0, tappers: 0, need: 1, teamBonus: .65, teamWarnT: -1e9, teamCallT: -1e9, teamOk: true, abT: -1e9, nearSaid: false, lowGift: -1e9, topId: '', topScore: 0, topT: -99, evo0: 1, stats: { rescue: 0, crash: 0, trap: 0, sab: 0, rep: 0, guard: 0 } };
+function teamNeed(a) { return a <= 1 ? 1 : a <= 3 ? 2 : a <= 6 ? 3 : a <= 12 ? 5 : a <= 25 ? 8 : 12; }
+function teamBonusFor(t) { return t <= 1 ? .65 : t === 2 ? .95 : t === 3 ? 1.25 : t <= 5 ? 1.45 : 1.6; }
+function refreshTeam() {
+  let audience = 0, tappers = 0;
+  for (const u of Users.values()) { if (u.ban || u.test) continue; if (G.t - u.seen < 900 || (u.joined && G.t - u.seen < 1800)) audience++; if (G.t - u.bT < 12) tappers++; }
+  G.audience = Math.max(audience, tappers); G.tappers = tappers; G.active = tappers; G.need = teamNeed(G.audience); G.teamBonus = teamBonusFor(tappers); G.teamOk = tappers >= G.need;
+  return G;
+}
+function drainNow() { const a = Math.max(1, G.audience || G.active || 1); return S.drain * clamp(.68 + Math.log2(a) * .34, .68, 2.45); } // plus il y a de spectateurs connus, plus il faut tapoter à plusieurs
 const repGoal = () => clamp(Math.round(2 + G.active * .35), 3, 12), shGoal = () => clamp(Math.round(4 + G.active * .4), 5, 16);
 const chestAt = i => 1000 * [1, 2.5, 5][i % 3] * Math.pow(10, i / 3 | 0);
 const CREW_TITLES = ['Recrues du ciel', 'Patrouille des nuages', 'Équipage haute altitude', 'Escorte des avions', 'Équipage stratosphérique', 'Astronautes du live', 'Équipage de la station', 'Chasseurs de satellites', 'Équipage lunaire', 'Équipage de Mars', 'Équipage de Jupiter', 'Équipage de Saturne', 'Équipage de Neptune', 'Légendes des confins'];
@@ -949,19 +968,20 @@ const crewTitle = i => CREW_TITLES[i] || 'Légendes des confins ' + (i - CREW_TI
 function callSub(strong) { if (G.t - G.abT < (strong ? 40 : 90)) return; G.abT = G.t; say('appel_abo', {}, P_BAS, { mood: 'joie', ges: 'doigt', ttl: 20000, key: 'abo', ok: () => !G.low }); }
 function go() {
   if (G.phase !== 'home' && G.phase !== 'recap') return;
-  Object.assign(G, { phase: 'count', phT: 0, fuel: clamp(S.start, 40, 100), pend: 0, alt: 0, vp: 0, low: false, zero: 0, turbo: 0, shield: 0, boost: 0, tapsG: 0, ob: null, obsT: S.obsEvery * rnd(.6, .8), recHit: false, rec0: Live.rec, best: 0, chest: 0, xT: 0, remT: 14, sabLog: [], giftLog: [], hull: Evo.f === 1 ? 55 : Evo.f === 2 ? 75 : 100, rep: 0, sh: 0, guard: false, topId: '', topScore: 0, topT: -99, evo0: Evo.f });
+  Evo.reset(); store.del('evo'); Draw.decor(0, true); Draw.resetFx(); // chaque partie : Forme 1 cassée, évolution et décors à zéro ; record Live.rec conservé
+  Object.assign(G, { phase: 'count', phT: 0, fuel: clamp(S.start, 40, 100), pend: 0, alt: 0, vp: 0, low: false, zero: 0, turbo: 0, shield: 0, boost: 0, tapsG: 0, ob: null, obsT: S.obsEvery * rnd(.6, .8), recHit: false, rec0: Live.rec, best: 0, chest: 0, xT: 0, remT: 14, sabLog: [], giftLog: [], hull: 55, rep: 0, sh: 0, guard: false, topId: '', topScore: 0, topT: -99, evo0: 1, nearSaid: false });
   for (const u of Users.values()) { u.game = 0; u.lowTaps = 0; } Live.flights++;
   say(Live.flights > 1 ? 'relance' : 'decollage', {}, P_MAJ, { mood: 'joie', ges: 'pouce', ttl: 6000 }); Sfx.lift(); UI.phase(); UI.lists(true);
 }
 function addFuel(f) { G.pend += f; }
 function boom() {
-  G.phase = 'boom'; G.phT = 0; G.ob = null; G.shake = 1; G.stats.crash++; Sfx.boom(); Draw.explode(); UI.clearB(); UI.banner('CRASH !', 'red', null, 1, { sub: 'La forme de la fusée est gardée, on repart !', dur: 2.4 }); Voice.clear(); say('crash', {}, P_MAJ, { mood: 'surprise', ges: 'tete', ttl: 12000 }); UI.vote(); saveLive();
+  G.phase = 'boom'; G.phT = 0; G.ob = null; G.shake = 1; G.stats.crash++; Sfx.boom(); Draw.explode(); UI.clearB(); UI.banner('CRASH !', 'red', null, 1, { sub: 'Prochaine partie : retour à la fusée cassée !', dur: 2.4 }); Voice.clear(); say('crash', {}, P_MAJ, { mood: 'surprise', ges: 'tete', ttl: 12000 }); UI.vote(); saveLive();
 }
 function step(dt) {
   if (G.slow > 0) { G.slow -= dt; dt *= .35; }
   G.t += dt; Demo.step(dt);
   G.rate *= Math.exp(-dt / 8);
-  G.actT = (G.actT || 0) - dt; if (G.actT <= 0) { G.actT = 1; let n = 0; for (const u of Users.values()) if (G.t - u.bT < 20 && u.live) n++; G.active = n; G.actAvg += (n - G.actAvg) / 60; }
+  G.actT = (G.actT || 0) - dt; if (G.actT <= 0) { G.actT = 1; refreshTeam(); G.actAvg += (G.tappers - G.actAvg) / 60; }
   G.x += (G.xT - G.x) * Math.min(1, dt * 2.6); G.shake = Math.max(0, G.shake - dt * 1.3);
   Social.step(dt); Titles.step(dt); G.phT += dt;
   if (G.phase === 'count') { if (G.phT > 3) { G.phase = 'fly'; G.phT = 0; Draw.smoke(); for (const f of G.bank.splice(0)) f(); UI.phase(); } }
@@ -980,6 +1000,11 @@ function fly(dt) {
   if (!G.low && G.fuel < LOW) { G.low = true; G.alarmT = 0; if (G.t - G.lowGift > 150) { G.lowGift = G.t; say('aide_cadeau', {}, P_BAS, { ttl: 9000, ges: 'doigt', ok: () => G.low }); } }
   if (G.low && G.fuel > SAFE_FUEL) { G.low = false; G.stats.rescue++; Sfx.win(); UI.banner('FUSÉE SAUVÉE !', 'green', null, 1, { sub: topNow().length ? 'Merci ' + listNames(topNow(), 3) : '' }); say('sauvetage', {}, P_MAJ, { mood: 'joie', ges: 'pouce', ttl: 6000 }); }
   if (G.low && !G.frozen) { G.alarmT -= dt; if (G.alarmT <= 0) { G.alarmT = 6.5; Sfx.alarm(); say(G.fuel <= 0 ? 'zero' : 'alarme', {}, P_MAJ, { mood: 'panique', ges: 'tete', ttl: 4000, key: 'alarme', ok: () => G.low && G.phase === 'fly' }); } }
+  if (!G.frozen && G.audience >= 3 && !G.teamOk && (G.fuel < 58 || G.vp < .12)) {
+    const idle = [...Users.values()].filter(u => !u.ban && !u.test && (G.t - u.seen < 900 || (u.joined && G.t - u.seen < 1800)) && G.t - u.bT >= 12).sort((a, b) => b.seen - a.seen).slice(0, 3);
+    if (G.t - G.teamWarnT > 42) { G.teamWarnT = G.t; UI.banner('ÇA REDESCEND !', 'red', null, 1, { sub: 'Objectif : ' + G.need + ' tapoteurs ensemble · bonus carburant', dur: 3, key: 'teamwarn' }); Sfx.alarm(); say('descente', { x: G.need }, P_MAJ, { mood: 'panique', ges: 'doigt', ttl: 9000, key: 'descente', ok: () => G.phase === 'fly' && !G.teamOk }); }
+    if (idle.length && G.t - G.teamCallT > 34 && G.t - G.teamWarnT > 5) { G.teamCallT = G.t; say('appel_equipe', { n: listNames(idle.map(u => u.name), 3), x: G.need }, P_TITRE, { mood: 'joie', ges: 'doigt', ttl: 12000, key: 'appel_equipe', ok: () => G.phase === 'fly' && !G.teamOk }); }
+  }
   const wz = G.zero;
   if (G.fuel <= 0 && G.shield <= 0 && !G.frozen) { G.zero += dt; if (Math.ceil(S.grace - G.zero) !== Math.ceil(S.grace - wz)) Sfx.tick(); if (G.zero >= S.grace) return boom(); } else if (G.fuel > 8) G.zero = 0; else if (G.fuel > 0) G.zero = Math.max(0, G.zero - dt * .25);
   // montée : dépend du rythme de tapotage, avec un rendement qui sature (40 personnes ne finissent pas tout en 5 minutes)
@@ -1047,14 +1072,14 @@ const Ev = {
     if (u.burst >= 60) { u.burst = 0; if (G.t - (u.thx || -99) > 60) { u.thx = G.t; push(Social.thanks, u); } }
     checkTitle(u); if (u.follow && u.live >= 10) special(u, 'fidele');
     if (G.phase !== 'fly' && G.phase !== 'count') return;
-    u.game += n; G.tapsG += n; G.rate += n / 8; const eff = G.rate > 14 ? Math.pow(14 / G.rate, .55) : 1; addFuel(n * S.perTap * eff);
+    u.game += n; G.tapsG += n; G.rate += n / 8; refreshTeam(); const eff = (G.rate > 14 ? Math.pow(14 / G.rate, .55) : 1) * G.teamBonus; addFuel(n * S.perTap * eff);
     UI.tapFx(u, n); Draw.tapFx(n);
     if (G.low) { u.lowTaps += n; if (u.lowTaps >= 15) special(u, 'sauveur'); }
     if (u.id === G.topId) G.topScore = u.game;
     else if (u.game > G.topScore) { const had = G.topId; G.topId = u.id; G.topScore = u.game;
       if (had && G.t - G.topT > 45) { G.topT = G.t; UI.banner('NOUVEAU N°1 : ' + u.name, 'gold', u, 2, { sub: nf(u.game) + ' tapotages, qui va le dépasser ?', key: 'top1' }); say('top1', { n: u.name }, P_TITRE, { mood: 'joie', ges: 'pouce', key: 'top1', ttl: 7000 }); } } },
   join(u) { if (u.ban || u.joined) return; u.joined = true; push(Social.joins, u); },
-  follow(u) { if (u.ban || u.follow) return; u.follow = true; Live.subs++; Live.subNames.unshift(u.name); if (Live.subNames.length > 12) Live.subNames.pop(); Crew.unshift(u); if (Crew.length > 8) Crew.pop(); push(Social.follows, u); if (u.live >= 10) special(u, 'fidele'); Sfx.crew(); Draw.confetti(60); Draw.pulse(); Draw.dirty(); UI.lists(true); },
+  follow(u) { if (u.ban || u.follow) return; u.follow = true; Live.subs++; Live.subNames.unshift(u.name); if (Live.subNames.length > 12) Live.subNames.pop(); Crew.unshift(u); if (Crew.length > 3) Crew.pop(); push(Social.follows, u); if (u.live >= 10) special(u, 'fidele'); Sfx.crew(); Draw.confetti(60); Draw.pulse(); Draw.dirty(); UI.lists(true); },
   chat(u, text) { // texte jamais affiché, jamais prononcé
     if (u.ban) return 'bloqué'; text = String(text || '').slice(0, 200); const max = G.ob ? G.ob.opts.length : 2, kw = keyword(text);
     if (Safety.blocked(kw ? kw.rest : text)) return 'bloqué';
@@ -1175,7 +1200,7 @@ const Demo = { on: false, mode: 'tap', mT: 30, acc: 0, buf: 0, evT: 4, vT: 0, kT
     this.kT -= dt; if (this.kT <= 0) { this.kT = rnd(2, 5); Ev.chat(R(), G.hull < 80 ? 'répare !' : 'bouclier'); }
     this.joinT -= dt; if (this.joinT <= 0) { this.joinT = rnd(16, 28); const c = this.users.filter(x => !x.joined); if (c.length) Ev.join(c[Math.random() * c.length | 0]); }
     this.evT -= dt; if (this.evT <= 0) { this.evT = rnd(9, 16); const r = Math.random(), u = R(); if (r < .3) Ev.follow(u); else if (r < .55) Ev.gift(u, 1, 1 + Math.random() * 4 | 0); else if (r < .67) Ev.gift(u, S.gTurbo, 1); else if (r < .72) Ev.gift(u, S.gSuper, 1); else if (r < .82 && S.gSab) Ev.gift(u, S.gSab, 1); else if (r < .92) Ev.join(u); else Ev.chat(u, 'bonne nuit'); } } };
-function wipe() { Users.clear(); Crew.length = 0; for (const k of ['joins', 'follows', 'thanks', 'byes']) Social[k] = []; Titles.q = []; G.bank = []; G.tapsG = 0; G.recHit = false; Live.goalSaid = false; astro = 0; Voice.wipe(); UI.clearB(true); Fans.load(); loadLive(); Evo.load(); Draw.decor(Evo.d, true); Draw.dirty(); UI.lists(true); }
+function wipe() { Users.clear(); Crew.length = 0; for (const k of ['joins', 'follows', 'thanks', 'byes']) Social[k] = []; Titles.q = []; G.bank = []; G.tapsG = 0; G.audience = G.tappers = 0; G.need = 1; G.teamBonus = .65; G.teamOk = true; G.teamWarnT = G.teamCallT = -1e9; { const e = document.getElementById('lastTitle'); if (e) e.querySelector('span').textContent = 'À toi de décrocher le premier !'; } G.recHit = false; Live.goalSaid = false; astro = 0; Voice.wipe(); UI.clearB(true); Fans.load(); loadLive(); Evo.load(); Draw.decor(Evo.d, true); Draw.dirty(); UI.lists(true); }
 
 /* ===================== RENDU ===================== */
 const Draw = (() => {
@@ -1334,7 +1359,7 @@ const Draw = (() => {
         g.strokeStyle = glove; if (F.ges === 'pouce') { g.lineWidth = 9; g.beginPath(); g.moveTo(160, 112); g.lineTo(157, 92); g.stroke(); } else { g.lineWidth = 7.5; g.beginPath(); g.moveTo(157, 112); g.lineTo(156, 84); g.stroke(); } fist(163, 117); g.restore(); } }
     g.restore();
   }
-  return { R, resize, applyQ, frame, confetti, smoke, explode, sparks, tapFx, weld, pulse, shatter, evolve, decor, myst, dirty() { shipDirty = true; }, get info() { return { fps: Math.round(fps.v), lvl, px: cv.width * cv.height, parts: P.length, max: maxP() }; }, setLvl };
+  return { R, resize, applyQ, frame, confetti, smoke, explode, sparks, tapFx, weld, pulse, shatter, evolve, decor, myst, dirty() { shipDirty = true; }, resetFx() { evoT = 9; pulseT = 9; weldT = 9; shipOld = shipW = null; P = []; shipDirty = true; }, get info() { return { fps: Math.round(fps.v), lvl, px: cv.width * cv.height, parts: P.length, max: maxP() }; }, setLvl };
 })();
 
 /* ===================== INTERFACE ===================== */
@@ -1352,7 +1377,7 @@ const UI = (() => {
     const z = E('zone').style; z.top = top + 'px'; z.height = h + 'px'; z.width = w + 'px';
     const s = E('settings').style; s.top = top + 'px'; s.height = Math.max(320, Math.floor(H * .94) - top) + 'px'; Draw.resize(); rects(); lists(true); mystery(true);
   }
-  function rects() { const r = E('mid').getBoundingClientRect(), k = E('homeRocket').getBoundingClientRect(), u = Draw.R.u; if (r.width) { Draw.R.mid = { x: r.left, y: r.top, w: r.width, h: r.height }; crewMax = clamp(Math.floor((r.height / u - E('myst').offsetHeight / u - 6 - 72) / 31), 0, 5); } if (k.width) Draw.R.home = { x: k.left, y: k.top, w: k.width, h: k.height }; }
+  function rects() { const r = E('mid').getBoundingClientRect(), k = E('homeRocket').getBoundingClientRect(), u = Draw.R.u; if (r.width) { Draw.R.mid = { x: r.left, y: r.top, w: r.width, h: r.height }; crewMax = 3; } if (k.width) Draw.R.home = { x: k.left, y: k.top, w: k.width, h: k.height }; }
   function phase() { const v = G.phase === 'home' ? 'home' : G.phase === 'recap' ? 'recap' : 'hud'; if (document.body.dataset.v !== v) { document.body.dataset.v = v; rects(); lists(true); mystery(true); } vote(); homeNote(); }
   const homeNote = () => { txt('homeNote', Demo.on ? 'Mode démo : spectateurs simulés, rien n’est enregistré' : EU.state === 'on' ? 'Connecté au live, prêt à partir' : 'Connecte ton live ou active la démo dans les Réglages'); txt('homeForm', formName(Evo.f) + (Evo.f > 1 ? ' · ' + counts() : ' · l’aventure commence')); };
   const counts = () => { const a = Evo.f - 1, b = Evo.d + 1; return a + (a > 1 ? ' évolutions' : ' évolution') + ' · ' + b + (b > 1 ? ' décors' : ' décor'); };
@@ -1373,6 +1398,8 @@ const UI = (() => {
     const e = E('mDist'), t = altStr(Evo.left()); if (cache.mDist !== t) { cache.mDist = t; e.style.fontSize = ''; fit(e, t, 58, 14); } sx(E('mBar'), Evo.frac());
     const p = E('mDec'), q = 'Nouveau décor dans ' + altStr(Evo.decLeft()); if (cache.mDec !== q) { cache.mDec = q; p.style.fontSize = ''; fit(p, q, 112, 9.6); }
   }
+  function title(u, name, icon) { const e = E('lastTitle'); if (!e || !u) return; const s = e.querySelector('span'); s.style.fontSize = ''; fit(s, icon + ' ' + u.name + ' — ' + name, 108, 10.5); e.classList.remove('pop'); requestAnimationFrame(() => e.classList.add('pop')); }
+  function team() { const e = E('teamGoal'); if (!e) return; const warn = G.audience >= 3 && !G.teamOk, s = e.querySelector('span'), t = G.tappers + '/' + G.need + ' tapoteur' + (G.need > 1 ? 's' : '') + (G.teamOk ? ' · bonus ×' + dec1(G.teamBonus, 2) : ' · il en faut ' + (G.need - G.tappers) + ' de plus'); e.classList.toggle('warn', warn); if (s.textContent !== t) { s.style.fontSize = ''; fit(s, t, 108, 10.5); } sx(e.querySelector('.gz i'), G.need ? G.tappers / G.need : 1); }
   /* ---------- classements ---------- */
   let lastTapId = '', dirtyL = true, boardIds = '', crewK = '';
   const topN = n => [...Users.values()].filter(u => u.game > 0 && !u.ban).sort((a, b) => b.game - a.game).slice(0, n);
@@ -1423,8 +1450,8 @@ const UI = (() => {
   let consI = 0, consT = 0, consK = '';
   function consigne(dt) {
     consT -= dt; if (consT <= 0) { consT = 7; consI++; }
-    const L = ['tap']; if (G.hull < 85) L.push('rep'); if (!G.guard) L.push('bou'); L.push('abo'); const k = G.low ? 'low' : L[consI % L.length]; if (k === consK) return; consK = k; const e = E('cta'); e.className = k;
-    const h = { low: 'TAPOTE <s>❤️</s> VITE, sauve la fusée !', tap: 'TAPOTE <s>❤️</s> pour la faire évoluer !', rep: 'Écris <em>REPARE</em> pour ressouder la coque !', bou: 'Écris <em>BOUCLIER</em> contre les pièges !', abo: '<em>ABONNE-TOI</em> : ton pseudo sur la coque !' }; e.innerHTML = h[k]; e.style.fontSize = '';
+    const L = ['tap']; if (G.hull < 85) L.push('rep'); if (!G.guard) L.push('bou'); L.push('abo'); const k = G.low ? 'low' : G.audience >= 3 && !G.teamOk ? 'team' : L[consI % L.length]; const kk = k + (k === 'team' ? G.tappers + '/' + G.need : ''); if (kk === consK) return; consK = kk; const e = E('cta'); e.className = k;
+    const h = { low: 'TAPOTE <s>❤️</s> VITE, sauve la fusée !', tap: 'TAPOTE <s>❤️</s> pour la faire évoluer !', rep: 'Écris <em>REPARE</em> pour ressouder la coque !', bou: 'Écris <em>BOUCLIER</em> contre les pièges !', abo: '<em>ABONNE-TOI</em> : ton pseudo sur la coque !', team: 'ÇA REDESCEND : <em>' + G.tappers + '/' + G.need + ' TAPOTEURS</em> !' }; e.innerHTML = h[k]; e.style.fontSize = '';
   }
   function gauges() {
     const h = E('gH'), hv = Math.round(G.hull), need = G.hull < 85; h.classList.toggle('ok', !need); sx(h.querySelector('i'), G.hull / 100); const ht = need && G.rep ? G.rep + '/' + repGoal() : hv + ' %'; if (h._t !== ht) { h._t = ht; h.lastElementChild.textContent = ht; }
@@ -1445,7 +1472,7 @@ const UI = (() => {
       txt('fuelL', G.frozen ? 'LIAISON COUPÉE' : G.shield > 0 ? 'ANTI-CRASH ' + Math.ceil(G.shield) + ' s' : G.low ? 'ALARME CARBURANT' : 'CARBURANT'); txt('fuelT', G.frozen ? 'carburant gelé' : G.fuel <= 0 ? 'panne sèche' : '≈ ' + Math.round(G.fuel / drainNow()) + ' s de vol');
       b.classList.toggle('low', G.low); b.classList.toggle('shield', G.shield > 0); E('rec').classList.toggle('hit', G.recHit);
       const z = G.zero > 0 && G.shield <= 0 && G.phase === 'fly', gs = z ? Math.ceil(S.grace - G.zero) : 0; if (cache.g !== gs) { cache.g = gs; const e = E('grace'); e.style.display = z ? 'block' : 'none'; if (z) { const s = document.createElement('small'); s.textContent = 'CRASH DANS'; e.replaceChildren(s, document.createTextNode(gs)); } }
-      voteTick(); consigne(d10); gauges(); const r = recText(); if (cache.rec !== r) { cache.rec = r; const e = E('rec'); e.style.fontSize = ''; fit(e, r, 262, 12.5); }
+      voteTick(); consigne(d10); gauges(); team(); const r = recText(); if (cache.rec !== r) { cache.rec = r; const e = E('rec'); e.style.fontSize = ''; fit(e, r, 262, 12.5); }
     } else { b.classList.remove('low', 'shield'); if (G.phase === 'recap') txt('rcNext', S.auto ? 'La fusée repart dans ' + Math.max(0, Math.ceil(S.autoDelay - G.phT)) + ' s' : 'En attente du streamer'); }
     if (sT > 0) return; sT = .4; if (!fly) return; lists(); mystery(); txt('tapG', nf(G.tapsG)); txt('tapL', nf(Live.taps)); txt('formN', formName(Evo.f) + (Evo.up ? ' + ' + UPG[Evo.up][1] : '')); txt('formC', counts());
     const near = Evo.frac() > .85, li = E('gifts').children; [G.low || G.hull < 60, near, near, false].forEach((v, i) => li[i] && li[i].classList.toggle('hot', !!v));
@@ -1455,7 +1482,7 @@ const UI = (() => {
     E('rcAlt').style.fontSize = ''; fit(E('rcAlt'), altStr(G.best), 370, 44); const h = G.recHit || G.rec0 <= 0; E('rcRec').className = h ? 'hit' : ''; txt('rcRec', h ? (G.rec0 > 0 ? 'Nouveau record !' : 'Premier record !') : 'Record à battre : ' + altStr(Live.rec)); const n = Evo.f - G.evo0; E('rcEvo').style.fontSize = ''; fit(E('rcEvo'), formName(Evo.f) + (n > 0 ? ' (+' + n + ' ce vol)' : '') + ' · ' + counts(), 366, 14);
     const T = topN(5); E('podium').replaceChildren(...[1, 0, 2].filter(i => T[i]).map(i => { const u = T[i], d = document.createElement('div'); d.className = 'pod p' + (i + 1); const b = document.createElement('b'), s = document.createElement('div'), r = document.createElement('strong'), tit = document.createElement('div'); tit.className = 'tit'; fit(tit, badgeLine(u) || 'Tapoteur', 108, 11); fit(b, u.name, 104, 12.5); r.textContent = i + 1; s.append(r, nf(u.game) + ' ❤'); d.append(avatar(u), b, tit, s); return d; }));
     const rs = E('rcRest'), t = T.length > 3 ? T.slice(3).map((u, i) => (i + 4) + '. ' + u.name + ' ' + badgeLine(u) + ' (' + nf(u.game) + ')').join('   ') : T.length ? nf(G.tapsG) + ' tapotages dans ce vol' : 'Personne n’a tapoté ce vol. À vous de jouer !'; rs.style.fontSize = ''; fit(rs, t, 372, 12);
-    const sb = E('rcSubs'), t2 = Live.subNames.length ? 'Nouveaux abonnés : ' + listNames(Live.subNames, 5) + ' (+' + Live.subs + '/' + S.goal + ')' : 'Objectif : +' + S.goal + ' abonnés. Abonne-toi, ton pseudo sera sur la coque !'; sb.style.fontSize = ''; fit(sb, t2, 372, 13); txt('rcDist', 'Plus que ' + altStr(Evo.left()) + ' pour la découvrir'); sT = 0;
+    const sb = E('rcSubs'), t2 = Live.subNames.length ? 'Nouveaux abonnés : ' + listNames(Live.subNames, 5) + ' (+' + Live.subs + '/' + S.goal + ')' : 'Objectif : +' + S.goal + ' abonnés. Abonne-toi, ton pseudo sera sur la coque !'; sb.style.fontSize = ''; fit(sb, t2, 372, 13); txt('rcDist', 'Record conservé : ' + altStr(Live.rec) + ' à battre'); sT = 0;
   }
   const sub = t => { $('#sub span').textContent = t; };
   function flash() { const f = E('flash'); f.style.transition = 'none'; f.style.opacity = .38; requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = 'opacity .5s'; f.style.opacity = 0; })); }
@@ -1474,8 +1501,8 @@ const UI = (() => {
   const TB = [['taps', '20 tapotages'], ['late', 'Paquet en retard (80)'], ['evo', 'Évolution'], ['decor', 'Nouveau décor'], ['obs', 'Obstacle'], ['route', 'Vote de route'], ['upg', 'Amélioration 1/2/3'], ['v1', 'Vote 1'], ['v2', 'Vote 2'], ['rep', 'REPARE'], ['bou', 'BOUCLIER'], ['rose', 'Rose'], ['turbo', 'Turbo'], ['super', 'Super turbo'], ['sab', 'Sabotage'], ['burst', 'Dons + titres en rafale'], ['follow', 'Abonné'], ['join', 'Arrivée'], ['coffre', 'Coffre'], ['alarm', 'Alarme'], ['crash', 'Crash'], ['words', 'Reconnaissance du chat'], ['disp', 'Affichage'], ['load', 'Charge'], ['sec', 'Sécurité']];
   function build() {
     E('sBody').innerHTML = [
-      ['Connexion', `<div id="cState"></div><div class="f"><label for="iUser">Pseudo TikTok du streamer</label><input type="text" id="iUser" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tonpseudo"></div><div class="f"><label for="iKey">Clé Euler Stream</label><input type="password" id="iKey" autocomplete="off" placeholder=""><small>Gardée seulement sur cet appareil et envoyée uniquement à Euler. Ne la montre jamais en live.</small></div><div class="row"><button class="btn pri" data-a="conn">Connecter</button><button class="btn" data-a="disc">Déconnecter</button><button class="btn dan" data-a="wipe">Effacer la clé</button></div><label class="sw"><span>Mode démo (spectateurs simulés)</span><input type="checkbox" id="cDemo"></label><p class="note">La démo se coupe dès que le vrai live est connecté. Elle n’enregistre ni forme, ni record.</p>`],
-      ['Évolution et abonnés', `<div class="f"><label for="sEvo">Vitesse d’évolution</label><select id="sEvo"><option value="lente">Lente (conseillée)</option><option value="normale">Normale (2 fois plus vite)</option><option value="rapide">Rapide (pour les tests)</option></select><small id="evoInfo"></small></div>` + sl('goal') + `<div class="row"><button class="btn" data-a="new">Nouveau live : tapotages et abonnés à zéro</button><button class="btn dan" data-a="recz">Effacer le record</button><button class="btn dan" data-a="evoz">Repartir de la fusée abîmée</button></div><p class="note" id="evoMsg">La forme, les décors et le record restent sur cet appareil d’un live à l’autre.</p>`],
+      ['Connexion', `<div id="cState"></div><div class="f"><label for="iUser">Pseudo TikTok du streamer</label><input type="text" id="iUser" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tonpseudo"></div><div class="f"><label for="iKey">Clé Euler Stream</label><input type="password" id="iKey" autocomplete="off" placeholder=""><small>Gardée seulement sur cet appareil et envoyée uniquement à Euler. Ne la montre jamais en live.</small></div><div class="row"><button class="btn pri" data-a="conn">Connecter</button><button class="btn" data-a="disc">Déconnecter</button><button class="btn dan" data-a="wipe">Effacer la clé</button></div><label class="sw"><span>Mode démo (spectateurs simulés)</span><input type="checkbox" id="cDemo"></label><p class="note">La démo se coupe dès que le vrai live est connecté. Elle n’enregistre pas le record.</p>`],
+      ['Évolution et abonnés', `<div class="f"><label for="sEvo">Vitesse d’évolution</label><select id="sEvo"><option value="lente">Lente (conseillée)</option><option value="normale">Normale (2 fois plus vite)</option><option value="rapide">Rapide (pour les tests)</option></select><small id="evoInfo"></small></div>` + sl('goal') + `<div class="row"><button class="btn" data-a="new">Nouveau live : tapotages et abonnés à zéro</button><button class="btn dan" data-a="recz">Effacer le record</button><button class="btn dan" data-a="evoz">Repartir de la fusée abîmée</button></div><p class="note" id="evoMsg">Chaque partie repart de la Forme 1 cassée, évolution et décors à zéro. Seul le record reste sur cet appareil.</p>`],
       ['Jeu', `<p class="note" id="calc" style="margin-bottom:14px"></p>` + ['drain', 'perTap', 'start', 'grace', 'obsEvery', 'voteDur'].map(sl).join('') + `<label class="sw"><span>Relance automatique après un crash</span><input type="checkbox" id="cAuto"></label>` + ['autoDelay', 'gTurbo', 'gSuper', 'gSab'].map(sl).join('') + `<p class="note" style="margin-bottom:12px">Un spectateur peut aussi écrire « sabotage » : son prochain cadeau (dans les 90 s) devient un sabotage.</p><div class="row"><button class="btn" data-a="def">Réglages par défaut</button></div>`],
       ['Son et commandant', `<div class="f"><label>Voix du commandant</label><div id="vList"></div></div>` + sl('rate') + sl('pitch') + `<div class="row"><button class="btn pri" data-a="vtest">Tester la voix</button></div>` + sl('vvol') + sl('vol') + `<div class="f"><label for="sRem">Fréquence des rappels</label><select id="sRem"><option value="calme">Calme (60 s)</option><option value="normale">Normale (40 s)</option><option value="souvent">Souvent (25 s)</option></select></div>`],
       ['Affichage', `<div class="f"><label for="sQ">Qualité</label><select id="sQ"><option value="auto">Auto</option><option value="eco">Tablette éco</option><option value="max">Max</option></select><small id="qInfo"></small></div>` + sl('cap')],
@@ -1495,7 +1522,7 @@ const UI = (() => {
   const save1 = () => { const k = E('iKey').value.trim(); S.user = E('iUser').value.trim().replace(/^.*@/, '').replace(/[/?].*$/, ''); E('iUser').value = S.user; save(); if (k) store.set('key', k); keyUI(); };
   let sure = ''; const confirm2 = (k, msg, fn) => { if (sure === k) { sure = ''; fn(); } else { sure = k; E('evoMsg').textContent = msg + ' Appuie une deuxième fois pour confirmer.'; } };
   const act = { pause: () => pause(), full, sound() { S.sound = !S.sound; save(); if (!S.sound) Voice.stop(); bar(); }, back: () => open(false), conn() { save1(); Sfx.init(); EU.connect(); }, disc: () => EU.stop(), wipe() { EU.stop(); store.del('key'); keyUI(); E('cState').textContent = 'Clé effacée de cet appareil.'; },
-    vtest: () => Voice.test(), new() { Live.taps = 0; Live.subs = 0; Live.subNames = []; Live.goalSaid = false; Crew.length = 0; for (const u of Users.values()) { u.live = 0; u.follow = false; } Draw.dirty(); saveLive(); dirtyL = true; E('evoMsg').textContent = 'Compteurs du live remis à zéro. Forme et record gardés.'; },
+    vtest: () => Voice.test(), new() { Live.taps = 0; Live.subs = 0; Live.subNames = []; Live.goalSaid = false; Crew.length = 0; for (const u of Users.values()) { u.live = 0; u.follow = false; } Draw.dirty(); saveLive(); dirtyL = true; E('evoMsg').textContent = 'Compteurs du live remis à zéro. Record gardé ; la prochaine partie repart cassée.'; },
     recz: () => confirm2('rec', 'Le record sera effacé.', () => { Live.rec = 0; G.rec0 = 0; G.recHit = false; saveLive(); E('evoMsg').textContent = 'Record effacé.'; }), evoz: () => confirm2('evo', 'Toutes les évolutions et tous les décors seront perdus.', () => { Evo.reset(); Evo.save(); G.hull = 55; Draw.decor(0, true); Draw.dirty(); calc(); homeNote(); E('evoMsg').textContent = 'La fusée est de nouveau rafistolée.'; }),
     def() { const { user } = S; Object.assign(S, DEF, { user }); save(); Evo.rescale(); build(); legend(); Draw.applyQ(); layout(); } };
   /* ---------- tests intégrés ---------- */
@@ -1523,7 +1550,7 @@ const UI = (() => {
   const runTest = k => { if (!['words', 'disp', 'sec'].includes(k)) { if (autoP) pause(false); if (!Demo.on) Evo.noSave = true; } tests[k](); };
   // Vérifie recouvrements, textes coupés, boutons tappables et limite basse
   function check() {
-    const r = [], vis = e => { const b = e.getBoundingClientRect(), s = getComputedStyle(e); return b.width > 1 && b.height > 1 && s.visibility !== 'hidden' && s.opacity !== '0' ? b : null; }, L = { hud: ['alt', 'meta', 'fuel', 'formRow', 'banner', 'board', 'myst', 'crew', 'grace', 'act'], home: ['home h1', 'homeBig', 'homeForm', 'homeRocket', 'bGo', 'homeNote'], recap: ['recap h2', 'rcAlt', 'rcRec', 'rcEvo', 'podium', 'rcRest', 'rcSubs', 'rcBack', 'rcNext', 'bAgain'] }[document.body.dataset.v].concat(['cmd', 'side', 'sub', 'bPause', 'bSet', 'pill', 'ver']);
+    const r = [], vis = e => { const b = e.getBoundingClientRect(), s = getComputedStyle(e); return b.width > 1 && b.height > 1 && s.visibility !== 'hidden' && s.opacity !== '0' ? b : null; }, L = { hud: ['alt', 'meta', 'fuel', 'formRow', 'banner', 'board', 'lastTitle', 'teamGoal', 'myst', 'crew', 'grace', 'act'], home: ['home h1', 'homeBig', 'homeForm', 'homeRocket', 'bGo', 'homeNote'], recap: ['recap h2', 'rcAlt', 'rcRec', 'rcEvo', 'podium', 'rcRest', 'rcSubs', 'rcBack', 'rcNext', 'bAgain'] }[document.body.dataset.v].concat(['cmd', 'side', 'sub', 'bPause', 'bSet', 'pill', 'ver']);
     const B = L.map(n => [n, $('#' + n)]).map(([n, e]) => [n, e, vis(e)]).filter(x => x[2]);
     for (let i = 0; i < B.length; i++) { const [n, e, b] = B[i]; if (b.bottom > innerHeight * .78 + 1) r.push(n + ' descend sous 78 %'); if (b.left < innerWidth * .034 || b.right > innerWidth * .966) r.push(n + ' déborde sur la marge'); if (e.scrollHeight > e.clientHeight + 3 && (e.classList.contains('card') || n === 'act')) r.push(n + ' contenu trop haut (' + e.scrollHeight + '/' + e.clientHeight + ')'); for (let j = i + 1; j < B.length; j++) { const c = B[j][2]; if (b.left < c.right - 1 && c.left < b.right - 1 && b.top < c.bottom - 1 && c.top < b.bottom - 1) r.push(n + ' touche ' + B[j][0]); } }
     for (const id of ['bPause', 'bSet']) { const e = E(id), b = e.getBoundingClientRect(); if (b.height < 48 || b.width < 48) r.push(id + ' trop petit à toucher'); if (b.top < 0 || b.left < 0 || b.right > innerWidth) r.push(id + ' hors écran'); const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); if (hit !== e && !e.contains(hit)) r.push(id + ' couvert par ' + (hit ? hit.id || hit.tagName : 'rien')); }
@@ -1541,7 +1568,7 @@ const UI = (() => {
     let rz; const onRz = () => { clearTimeout(rz); rz = setTimeout(layout, 80); }; addEventListener('resize', onRz); addEventListener('orientationchange', onRz); if (window.visualViewport) visualViewport.addEventListener('resize', onRz); document.addEventListener('visibilitychange', () => { if (document.hidden) { Voice.stop(); Sfx.suspend(); saveLive(); } else { Sfx.resume(); if (G.phase !== 'home') wake(); } });
     addEventListener('pagehide', saveLive);
   }
-  return { init, layout, phase, hud, lists, dirtyLists() { dirtyL = true; }, banner, bannerFree, clearB, bStat, vote, recap, sub, flash, evoFx, conn, demo, voices, check, tests, open, pause, out, start, tapFx, note, get bq() { return bq; } };
+  return { init, layout, phase, hud, lists, title, team, dirtyLists() { dirtyL = true; }, banner, bannerFree, clearB, bStat, vote, recap, sub, flash, evoFx, conn, demo, voices, check, tests, open, pause, out, start, tapFx, note, get bq() { return bq; } };
 })();
 
 /* ===================== BOUCLE ===================== */

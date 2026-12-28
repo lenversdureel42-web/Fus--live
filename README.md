@@ -30,7 +30,7 @@ Commentaire épinglé conseillé : **Tapote pour faire évoluer la fusée ! Écr
 ### La fusée évolue
 - Départ rouillé, cabossé et fumant, puis 12 formes dessinées : Rafistolée, Réparée, Propre, Sportive, Chromée, Dorée, Cristal, Plasma, Royale, Céleste, Légendaire, Infinie. Ensuite, des formes générées sans fin (Forme 13, 14, 15…).
 - La prochaine forme est une silhouette noire avec « ? » et la distance restante.
-- **Chaque mètre grimpé compte et reste acquis**, après un crash comme le lendemain. Seule l'altitude du vol repart de zéro.
+- **Chaque partie repart de la Forme 1 cassée** : évolution, décors et altitude à zéro, après un crash comme le lendemain. **Seul le record est conservé.**
 - Réglages → Évolution et abonnés : vitesse Lente, Normale ou Rapide, et un bouton pour repartir de la fusée abîmée.
 
 ### Les décors changent
@@ -41,6 +41,13 @@ Commentaire épinglé conseillé : **Tapote pour faire évoluer la fusée ! Écr
 - **REPARE** : ressoude la coque à plusieurs et ajoute 12 % de carburant. Une fois par personne toutes les 20 s, quand la coque est sous 85 %.
 - **BOUCLIER** : charge un bouclier commun qui bloque le prochain piège ou sabotage. Une fois par personne toutes les 25 s.
 - Le mot du capitaine est entièrement supprimé.
+
+### À plusieurs, sinon ça redescend
+- Sous **TOP TAPOTEURS**, le dernier titre obtenu s'affiche immédiatement avec le pseudo : par exemple « ♥ Alpha Tapote — Fidèle ».
+- Juste dessous, **OBJECTIF ÉQUIPE** montre combien de tapoteurs actifs il faut ensemble. Exemple mesuré : 5 spectateurs connus, 1 seul tapoteur = objectif **1/3**, alerte rouge « ÇA REDESCEND ! », consigne « ÇA REDESCEND : 1/3 TAPOTEURS ! ».
+- Le carburant se vide plus vite quand davantage de spectateurs sont connus du jeu. À l'inverse, le bonus d'équipe augmente le carburant par tapotage : ×0,65 seul, ×0,95 à 2, ×1,25 à 3, ×1,45 à 4-5, ×1,60 à 6 et plus.
+- Quand l'objectif n'est pas atteint et que la fusée ralentit ou perd du carburant, Nova annonce la redescente puis appelle par pseudo jusqu'à 3 spectateurs connus qui ne tapotent pas. Les dons gardent leur priorité vocale.
+- Les noms d'abonnés sur la coque sont limités à **3 maximum**. Le 4e abonné remplace le plus ancien des trois.
 
 ### Les titres montent sans plafond
 - 10 Recrue, 50 Pilote, 150 As du ciel, 400 Légende du vol, 1 000 Commandant, 2 500 Amiral, 5 000 Titan, 10 000 Dieu du ciel, 25 000, 50 000, 100 000, et ainsi de suite.
@@ -58,7 +65,7 @@ Commentaire épinglé conseillé : **Tapote pour faire évoluer la fusée ! Écr
 - Les cadeaux ne peuvent pas dépasser 15 % d'un palier d'évolution : tapoter reste le moteur, et le classement ne compte que les tapotages.
 - Une série de roses compte une seule fois, à la fin. Un cadeau reçu entre deux vols est gardé pour le décollage suivant.
 - Objectif d'abonnés réglable (+10 par défaut), visible pendant tout le vol. Nova appelle à s'abonner aux moments forts seulement.
-- Récap de fin : record, forme, podium avec titres, nouveaux abonnés, et la silhouette de la prochaine évolution.
+- Récap de fin : record conservé, forme atteinte ce vol, podium avec titres, nouveaux abonnés ; la partie suivante repart de la fusée cassée.
 
 ### Les dons passent toujours d'abord
 - Ordre de Nova : don, événement majeur, vote, titre, puis arrivée et rappel. Même idée pour les bandeaux.
@@ -66,7 +73,7 @@ Commentaire épinglé conseillé : **Tapote pour faire évoluer la fusée ! Écr
 
 ### Autres corrections
 - « Retour au jeu » relance la partie, sauf si tu l'avais mise en pause toi-même.
-- Petit groupe (1 à 4 tapoteurs) : le réservoir se vide moins vite, pour ne pas rester bloqué.
+- Le vidage dépend du nombre de spectateurs connus et le rendement des tapotages du nombre de tapoteurs actifs : un seul joueur ne suffit plus quand plusieurs spectateurs regardent.
 - **Le record repart de zéro** : les altitudes de la v7 utilisaient une autre échelle.
 
 ## 4. Preuves : ce qui a été mesuré
@@ -96,7 +103,7 @@ Tests faits dans Chrome sur ordinateur, avec un faux serveur Euler et une voix s
 | Erreurs JavaScript, recouvrements | 0 |
 
 **Autres contrôles**
-1. Évolution : départ abîmé, silhouette, transformation, forme gardée après crash. 5 000 formes générées (13 à 5012), toutes différentes.
+1. Évolution : départ abîmé, silhouette, transformation ; après crash, la partie suivante repart Forme 1 cassée, évolution à zéro, record conservé. 5 000 formes générées (13 à 5012), toutes différentes.
 2. Décors : 12 dessinés, un toutes les 3 formes, bandeau dans sa propre zone.
 3. Mot du capitaine : aucune trace dans le code ni à l'écran.
 4. Chat : 52/52 messages bien compris (votes, REPARE, BOUCLIER, pièges comme « prépare » ou « boucles »), anti-spam respecté.
@@ -104,6 +111,7 @@ Tests faits dans Chrome sur ordinateur, avec un faux serveur Euler et une voix s
 6. Don pendant une évolution, 9 titres et 5 arrivées : le don passe en premier après la phrase en cours, puis l'évolution, puis « 9 nouveaux Pilotes », puis les arrivées.
 7. Affichage : aucun recouvrement ni texte coupé en 440×956, 393×852 et 800×1280, bas libre sous 78 %.
 8. Sécurité : bloc de la v7 identique au caractère près. **919/919 attaques bloquées, 63/63 normaux acceptés**, MEHDI en lettres encadrées affiché « MEHDI ».
+9. Correction équipe testée dans Chromium en 440×956, 393×852 et 800×1280, 0 erreur JavaScript, 0 recouvrement : 5 spectateurs connus et 1 tapoteur donnent objectif 1/3, vidage 2,204 %/s aux réglages par défaut, bonus solo ×0,65, alerte de redescente, appel Nova de 3 pseudos inactifs ; à 3 tapoteurs, bonus ×1,25. Quatre abonnements successifs laissent exactement les 3 derniers noms sur la coque.
 
 ## 5. Sécurité
 
@@ -119,7 +127,7 @@ Tests faits dans Chrome sur ordinateur, avec un faux serveur Euler et une voix s
 
 - Un don attend la fin de la phrase en cours. Elle dure souvent 2 à 3 s, parfois plus si elle cite plusieurs pseudos.
 - Si les dons s'enchaînent sans arrêt, Nova peut sauter des titres, des arrivées, et parfois l'annonce vocale d'un événement majeur. Les titres et événements majeurs passent alors surtout en bandeau.
-- La progression est gardée dans le navigateur. Vider ses données, changer d'appareil ou d'adresse la fait perdre.
+- Seul le record est gardé dans le navigateur. Vider ses données, changer d'appareil ou d'adresse le fait perdre. L'évolution repart à zéro à chaque partie.
 - La démo n'enregistre rien. Hors démo, les boutons de la section Tests coupent l'enregistrement jusqu'à la prochaine connexion ou au rechargement.
 - Le retard des tapotages est absorbé par la réserve, pas supprimé.
 - Avant d'annoncer les effets, fais un live d'essai avec une rose, puis un cadeau de 50 pièces ou plus.
