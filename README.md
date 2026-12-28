@@ -131,3 +131,9 @@ Tests faits dans Chrome sur ordinateur, avec un faux serveur Euler et une voix s
 - La démo n'enregistre rien. Hors démo, les boutons de la section Tests coupent l'enregistrement jusqu'à la prochaine connexion ou au rechargement.
 - Le retard des tapotages est absorbé par la réserve, pas supprimé.
 - Avant d'annoncer les effets, fais un live d'essai avec une rose, puis un cadeau de 50 pièces ou plus.
+
+## Rééquilibrage v8 (28 décembre)
+- Paliers d'évolution en racine carrée : lente mais atteignable. Forme 1 ≈ 2 min de bonne montée, forme 12 ≈ 7 min, forme 40 ≈ 11 min et palier suivant ≈ 51 km (avant : des millions/milliards de km au niveau 40). Vitesse douce : 18 m/s au départ, ≈ 88 m/s à la forme 40.
+- Affichage aéré : panneaux latéraux plus étroits et translucides, centre élargi, fusée plus fine (style adulte : métal sombre, coques pointues, hublot réduit), pseudos flottants sur les côtés.
+- Réglages : panneau partiel translucide (environ 60 % de la hauteur, fond flouté), le jeu reste visible dessous et derrière ; le contenu défile dans le panneau.
+- Tests Chromium 440×956 et 800×1280 : 0 erreur JS, sécurité 919/919 attaques bloquées, 63/63 normaux. Non testé en vrai live/Euler/cadeaux ni sur Redmi Pad 2 physique.
